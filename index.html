@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> KANNVI RANI — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --card: #1a1a28;
+  --accent1: #ff6b6b;
+  --accent2: #ffd93d;
+  --accent3: #6bcbff;
+  --accent4: #b06bff;
+  --text: #f0eeff;
+  --muted: #8880aa;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Space Mono',monospace; overflow-x:hidden; cursor:none; }
+.cursor { width:16px; height:16px; background:var(--accent2); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; mix-blend-mode:difference; transition:transform 0.1s; }
+.cursor-ring { width:40px; height:40px; border:2px solid var(--accent3); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transition:all 0.15s ease; }
+.stars { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.star { position:absolute; background:white; border-radius:50%; animation:twinkle var(--dur) ease-in-out infinite alternate; }
+@keyframes twinkle { from{opacity:0.1} to{opacity:1} }
+.blob { position:fixed; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; animation:drift 12s ease-in-out infinite alternate; }
+.blob1 { width:500px; height:500px; background:rgba(255,107,107,0.12); top:-100px; left:-100px; }
+.blob2 { width:400px; height:400px; background:rgba(107,203,255,0.10); bottom:-100px; right:-100px; animation-delay:-5s; }
+.blob3 { width:300px; height:300px; background:rgba(176,107,255,0.12); top:40%; left:40%; animation-delay:-9s; }
+@keyframes drift { from{transform:translate(0,0)} to{transform:translate(40px,30px)} }
+section { position:relative; z-index:2; }
+nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background:rgba(10,10,15,0.7); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.05); }
+.nav-logo { font-family:'Syne',sans-serif; font-weight:900; font-size:20px; background:linear-gradient(135deg,var(--accent1),var(--accent4)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:11px; letter-spacing:2px; text-transform:uppercase; transition:color 0.3s; }
+.nav-links a:hover { color:var(--text); }
+.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:120px 60px 80px; gap:80px; }
+.hero-left { flex:1; max-width:580px; }
+.hero-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(255,107,107,0.1); border:1px solid rgba(255,107,107,0.3); color:var(--accent1); font-size:11px; letter-spacing:3px; text-transform:uppercase; padding:8px 16px; border-radius:100px; margin-bottom:28px; animation:fadeUp 0.8s ease both; }
+.hero-tag::before { content:'●'; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-name { font-family:'Syne',sans-serif; font-weight:900; font-size:clamp(52px,8vw,90px); line-height:0.9; letter-spacing:-4px; margin-bottom:24px; animation:fadeUp 0.8s 0.1s ease both; }
+.hero-name .line1 { display:block; color:var(--text); }
+.hero-name .line2 { display:block; background:linear-gradient(135deg,var(--accent1),var(--accent4),var(--accent3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation:shimmer 4s linear infinite; }
+@keyframes shimmer { to{background-position:200% center} }
+.hero-role { font-size:13px; color:var(--muted); line-height:1.9; max-width:420px; margin-bottom:44px; animation:fadeUp 0.8s 0.2s ease both; }
+.hero-role span { color:var(--accent2); }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp 0.8s 0.3s ease both; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; padding:15px 30px; background:linear-gradient(135deg,var(--accent1),var(--accent4)); color:white; text-decoration:none; border-radius:100px; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:1px; transition:all 0.2s; box-shadow:0 0 28px rgba(255,107,107,0.3); }
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(255,107,107,0.5); }
+.btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:15px 30px; border:1px solid rgba(255,255,255,0.15); color:var(--text); text-decoration:none; border-radius:100px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:1px; transition:all 0.2s; }
+.btn-secondary:hover { border-color:var(--accent3); color:var(--accent3); transform:translateY(-3px); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.hero-right { flex:0 0 auto; animation:fadeUp 0.8s 0.4s ease both; }
+.char-wrap { width:300px; height:360px; position:relative; }
+.char-float { animation:floatY 5s ease-in-out infinite; display:flex; align-items:center; justify-content:center; height:100%; }
+@keyframes floatY { 0%,100%{transform:translateY(0) rotateY(-5deg)} 50%{transform:translateY(-16px) rotateY(5deg)} }
+.char-glow { position:absolute; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(176,107,255,0.3),transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); filter:blur(28px); animation:gpulse 3s ease-in-out infinite alternate; }
+@keyframes gpulse { from{opacity:0.5;transform:translate(-50%,-50%) scale(1)} to{opacity:1;transform:translate(-50%,-50%) scale(1.2)} }
+.sparkle { position:absolute; pointer-events:none; animation:spop var(--d,2s) ease-in-out infinite; }
+@keyframes spop { 0%,100%{transform:scale(0.7) rotate(0deg);opacity:0.4} 50%{transform:scale(1.3) rotate(20deg);opacity:1} }
+.stats { display:flex; border:1px solid rgba(255,255,255,0.06); border-radius:22px; overflow:hidden; background:#12121a; margin:0 60px; position:relative; z-index:2; }
+.stat-item { flex:1; padding:30px 36px; text-align:center; border-right:1px solid rgba(255,255,255,0.06); transition:background 0.3s; }
+.stat-item:last-child { border-right:none; }
+.stat-item:hover { background:rgba(255,255,255,0.03); }
+.stat-num { font-family:'Syne',sans-serif; font-weight:900; font-size:40px; letter-spacing:-2px; background:linear-gradient(135deg,var(--accent2),var(--accent1)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.stat-label { font-size:10px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-top:5px; }
+.sec-head { padding:90px 60px 50px; }
+.sec-label { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--accent3); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+.sec-label::before { content:''; width:28px; height:1px; background:var(--accent3); display:block; }
+.sec-title { font-family:'Syne',sans-serif; font-weight:900; font-size:clamp(34px,5vw,60px); letter-spacing:-2px; line-height:1; }
+.projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:22px; padding:0 60px 90px; }
+.proj-card { background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:22px; overflow:hidden; transition:box-shadow 0.3s; cursor:pointer; transform-style:preserve-3d; }
+.proj-visual { height:190px; display:flex; align-items:center; justify-content:center; font-size:58px; position:relative; overflow:hidden; }
+.proj-visual-bg { position:absolute; inset:0; }
+.proj-emoji { position:relative; z-index:1; animation:bounce 2.5s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.proj-body { padding:26px; }
+.proj-tag { display:inline-block; font-size:10px; letter-spacing:2px; text-transform:uppercase; padding:4px 12px; border-radius:100px; margin-bottom:12px; background:rgba(255,255,255,0.06); color:var(--muted); }
+.proj-title { font-family:'Syne',sans-serif; font-weight:800; font-size:20px; margin-bottom:8px; }
+.proj-desc { font-size:11px; color:var(--muted); line-height:1.8; margin-bottom:18px; }
+.proj-footer { display:flex; align-items:center; justify-content:space-between; }
+.tech-stack { display:flex; gap:7px; flex-wrap:wrap; }
+.tech-pill { font-size:10px; padding:3px 10px; border-radius:100px; border:1px solid rgba(255,255,255,0.1); color:var(--muted); }
+.proj-link { width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--muted); font-size:15px; transition:all 0.2s; flex-shrink:0; }
+.proj-link:hover { border-color:var(--accent1); color:var(--accent1); transform:rotate(45deg); }
+.skills-wrap { padding:0 60px 90px; }
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:15px; }
+.skill-card { background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:18px; padding:26px; transition:transform 0.3s; }
+.skill-card:hover { transform:translateY(-5px); }
+.skill-icon { font-size:30px; margin-bottom:14px; display:block; }
+.skill-name { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; margin-bottom:14px; }
+.bar-bg { height:4px; background:rgba(255,255,255,0.06); border-radius:100px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:100px; background:var(--bar-color); width:0%; transition:width 1.4s cubic-bezier(0.4,0,0.2,1); }
+.skill-pct { font-size:10px; color:var(--muted); margin-top:7px; }
+.contact-wrap { padding:0 60px 110px; }
+.contact-box { background:var(--card); border:1px solid rgba(255,255,255,0.06); border-radius:28px; padding:70px 50px; text-align:center; position:relative; overflow:hidden; }
+.contact-box::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:360px; height:180px; background:radial-gradient(ellipse,rgba(176,107,255,0.15),transparent 70%); }
+.contact-title { font-family:'Syne',sans-serif; font-weight:900; font-size:clamp(28px,4vw,50px); letter-spacing:-2px; margin-bottom:18px; }
+.contact-sub { font-size:12px; color:var(--muted); margin-bottom:44px; line-height:1.8; }
+.contact-links { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.c-link { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:100px; text-decoration:none; font-size:12px; letter-spacing:1px; font-family:'Space Mono',monospace; transition:all 0.3s; }
+.c-link.primary { background:linear-gradient(135deg,var(--accent4),var(--accent3)); color:white; box-shadow:0 0 28px rgba(176,107,255,0.3); }
+.c-link.primary:hover { transform:translateY(-4px); box-shadow:0 10px 36px rgba(176,107,255,0.5); }
+.c-link.outline { border:1px solid rgba(255,255,255,0.12); color:var(--muted); }
+.c-link.outline:hover { border-color:var(--accent2); color:var(--accent2); transform:translateY(-4px); }
+footer { text-align:center; padding:26px; border-top:1px solid rgba(255,255,255,0.04); font-size:11px; color:var(--muted); letter-spacing:2px; position:relative; z-index:2; }
+.reveal { opacity:0; transform:translateY(36px); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-thumb { background:var(--accent4); border-radius:10px; }
+@media(max-width:768px) {
+  nav { padding:14px 22px; }
+  .nav-links { display:none; }
+  .hero { flex-direction:column; padding:90px 22px 60px; text-align:center; gap:36px; }
+  .hero-btns { justify-content:center; }
+  .hero-right { order:-1; }
+  .char-wrap { width:220px; height:260px; }
+  .stats { flex-direction:column; margin:0 22px; }
+  .stat-item { border-right:none; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .projects-grid,.skills-wrap,.contact-wrap,.sec-head { padding-left:22px; padding-right:22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="stars" id="stars"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- ========== CHANGE YOUR NAME HERE ========== -->
+<nav>
+  <div class="nav-logo">✦ KANNVI RANI</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Open to Work</div>
+    <h1 class="hero-name">
+      <span class="line1">KANNVI</span>       <!-- Change to your first name -->
+      <span class="line2">RANI</span>       <!-- Change to your last name -->
+    </h1>
+    <p class="hero-role">
+      <span>Web Developer</span> & <span>Creative Coder</span> who builds
+      things that look good AND work great. Based in India 🇮🇳
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="mailto:YOUR_EMAIL@gmail.com" class="btn-secondary">Let's Talk 💬</a>
+    </div>
+  </div>
+
+  <!-- CHARACTER -->
+  <div class="hero-right">
+    <div class="char-wrap">
+      <div class="char-glow"></div>
+      <div class="sparkle" style="top:10%;left:5%;--d:2s;font-size:16px;color:#ffd93d;">✦</div>
+      <div class="sparkle" style="top:20%;right:8%;--d:1.8s;animation-delay:-1s;font-size:12px;color:#6bcbff;">★</div>
+      <div class="sparkle" style="bottom:25%;left:7%;--d:2.4s;animation-delay:-0.8s;font-size:11px;color:#ff6b6b;">◆</div>
+      <div class="sparkle" style="bottom:30%;right:5%;--d:1.6s;animation-delay:-1.5s;color:#b06bff;font-size:15px;">✦</div>
+      <div class="sparkle" style="top:40%;right:2%;--d:2s;animation-delay:-0.3s;font-size:12px;color:#ffd93d;">♪</div>
+      <div class="char-float">
+        <svg width="220" height="300" viewBox="0 0 230 310" fill="none">
+          <ellipse cx="115" cy="300" rx="55" ry="9" fill="rgba(176,107,255,0.35)"/>
+          <rect x="82" y="220" width="22" height="58" rx="11" fill="#2a2040"/>
+          <rect x="118" y="220" width="22" height="58" rx="11" fill="#2a2040"/>
+          <ellipse cx="93" cy="278" rx="15" ry="9" fill="#ff6b6b"/>
+          <ellipse cx="129" cy="278" rx="15" ry="9" fill="#ff6b6b"/>
+          <rect x="78" y="269" width="30" height="9" rx="5" fill="#ff6b6b"/>
+          <rect x="114" y="269" width="30" height="9" rx="5" fill="#ff6b6b"/>
+          <rect x="70" y="148" width="84" height="86" rx="22" fill="#4a3080"/>
+          <rect x="94" y="204" width="38" height="24" rx="10" fill="#3a2060"/>
+          <line x1="113" y1="152" x2="113" y2="204" stroke="#5a40a0" stroke-width="2"/>
+          <circle cx="82" cy="170" r="10" fill="#ffd93d"/>
+          <text x="77" y="174" font-size="10" fill="#8a6000">★</text>
+          <rect x="33" y="138" width="36" height="18" rx="9" fill="#4a3080" transform="rotate(-50 51 147)"/>
+          <rect x="14" y="105" width="30" height="17" rx="8" fill="#d4a574" transform="rotate(-50 29 113)"/>
+          <ellipse cx="10" cy="96" rx="11" ry="10" fill="#d4a574" transform="rotate(-30 10 96)"/>
+          <ellipse cx="0" cy="84" rx="4" ry="7" fill="#d4a574" transform="rotate(-20 0 84)"/>
+          <ellipse cx="6" cy="78" rx="4" ry="7" fill="#d4a574" transform="rotate(-10 6 78)"/>
+          <ellipse cx="14" cy="78" rx="4" ry="7" fill="#d4a574" transform="rotate(5 14 78)"/>
+          <rect x="154" y="148" width="36" height="18" rx="9" fill="#4a3080"/>
+          <rect x="168" y="158" width="30" height="17" rx="9" fill="#d4a574"/>
+          <rect x="166" y="168" width="48" height="32" rx="6" fill="#1a1a2e"/>
+          <rect x="170" y="172" width="40" height="20" rx="3" fill="#0d1117"/>
+          <text x="173" y="186" font-size="9" fill="#6bcbff" font-family="monospace">&gt;_ hi!</text>
+          <rect x="166" y="200" width="48" height="4" rx="2" fill="#1a1a2e"/>
+          <text x="44" y="90" font-size="15" fill="#ffd93d" opacity="0.8">♪</text>
+          <text x="180" y="82" font-size="13" fill="#6bcbff" opacity="0.8">♫</text>
+          <rect x="102" y="122" width="22" height="28" rx="10" fill="#d4a574"/>
+          <ellipse cx="113" cy="107" rx="44" ry="46" fill="#d4a574"/>
+          <ellipse cx="113" cy="65" rx="44" ry="26" fill="#1a0a2e"/>
+          <rect x="69" y="65" width="88" height="20" rx="10" fill="#1a0a2e"/>
+          <ellipse cx="82" cy="53" rx="12" ry="20" fill="#1a0a2e" transform="rotate(-22 82 53)"/>
+          <ellipse cx="101" cy="44" rx="10" ry="18" fill="#1a0a2e" transform="rotate(-6 101 44)"/>
+          <ellipse cx="126" cy="44" rx="10" ry="18" fill="#1a0a2e" transform="rotate(6 126 44)"/>
+          <ellipse cx="145" cy="53" rx="12" ry="20" fill="#1a0a2e" transform="rotate(22 145 53)"/>
+          <polygon points="76,68 67,46 88,54" fill="#b06bff"/>
+          <polygon points="78,66 70,49 86,56" fill="rgba(255,180,220,0.7)"/>
+          <polygon points="150,68 159,46 138,54" fill="#b06bff"/>
+          <polygon points="148,66 156,49 140,56" fill="rgba(255,180,220,0.7)"/>
+          <path d="M69,98 Q69,62 113,62 Q157,62 157,98" stroke="#2a1060" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <rect x="59" y="94" width="18" height="26" rx="8" fill="#b06bff"/>
+          <rect x="61" y="98" width="14" height="18" rx="6" fill="#8040c0"/>
+          <rect x="149" y="94" width="18" height="26" rx="8" fill="#b06bff"/>
+          <rect x="151" y="98" width="14" height="18" rx="6" fill="#8040c0"/>
+          <ellipse cx="98" cy="104" rx="11" ry="12" fill="white"/>
+          <ellipse cx="98" cy="106" rx="7" ry="8" fill="#2a1060"/>
+          <ellipse cx="100" cy="103" rx="2.5" ry="2.5" fill="white"/>
+          <text x="93" y="109" font-size="8" fill="#ffd93d">★</text>
+          <ellipse cx="128" cy="104" rx="11" ry="12" fill="white"/>
+          <ellipse cx="128" cy="106" rx="7" ry="8" fill="#2a1060"/>
+          <ellipse cx="130" cy="103" rx="2.5" ry="2.5" fill="white"/>
+          <text x="123" y="109" font-size="8" fill="#ffd93d">★</text>
+          <ellipse cx="84" cy="118" rx="11" ry="7" fill="rgba(255,140,140,0.45)"/>
+          <ellipse cx="142" cy="118" rx="11" ry="7" fill="rgba(255,140,140,0.45)"/>
+          <ellipse cx="113" cy="118" rx="4" ry="3" fill="rgba(0,0,0,0.09)"/>
+          <path d="M101 128 Q113 143 125 128" stroke="#c0705a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M103 129 Q113 141 123 129 Q113 136 103 129Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS — Change numbers ========== -->
+<div class="stats reveal">
+  <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Projects</div></div>
+  <div class="stat-item"><div class="stat-num">2yr</div><div class="stat-label">Experience</div></div>
+  <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Clients</div></div>
+  <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Coffee</div></div>
+</div>
+
+<!-- ========== PROJECTS — Add your own ========== -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <div class="sec-label">Selected Work</div>
+    <h2 class="sec-title">Projects I<br>Built 🔥</h2>
+  </div>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="proj-card reveal">
+      <div class="proj-visual">
+        <div class="proj-visual-bg" style="background:linear-gradient(135deg,#1f0d1a,#3d1a2e);"></div>
+        <div class="proj-emoji">🌐</div>
+      </div>
+      <div class="proj-body">
+        <span class="proj-tag">Web App</span>
+        <h3 class="proj-title">Project Name Here</h3>
+        <p class="proj-desc">Write what this project does. Keep it short and interesting — 2 sentences max.</p>
+        <div class="proj-footer">
+          <div class="tech-stack">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">JS</span>
+          </div>
+          <a href="YOUR_LINK" class="proj-link" target="_blank">→</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="proj-card reveal">
+      <div class="proj-visual">
+        <div class="proj-visual-bg" style="background:linear-gradient(135deg,#0d1a2e,#1a2d4a);"></div>
+        <div class="proj-emoji">📱</div>
+      </div>
+      <div class="proj-body">
+        <span class="proj-tag">Mobile</span>
+        <h3 class="proj-title">Second Project</h3>
+        <p class="proj-desc">Describe what this does. What problem does it solve? What did you learn?</p>
+        <div class="proj-footer">
+          <div class="tech-stack">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Node.js</span>
+          </div>
+          <a href="#" class="proj-link">→</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="proj-card reveal">
+      <div class="proj-visual">
+        <div class="proj-visual-bg" style="background:linear-gradient(135deg,#1a0d2e,#2a1a4a);"></div>
+        <div class="proj-emoji">🎨</div>
+      </div>
+      <div class="proj-body">
+        <span class="proj-tag">Design</span>
+        <h3 class="proj-title">Third Project</h3>
+        <p class="proj-desc">Something cool you built. Show it off — you worked hard on it!</p>
+        <div class="proj-footer">
+          <div class="tech-stack">
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">CSS</span>
+          </div>
+          <a href="#" class="proj-link">→</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== SKILLS — Change % and names ========== -->
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-label">Expertise</div>
+    <h2 class="sec-title">My Skills 💪</h2>
+  </div>
+  <div class="skills-wrap">
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">HTML / CSS</div>
+        <div class="bar-bg"><div class="bar-fill" data-width="90" style="--bar-color:linear-gradient(90deg,#6bcbff,#4a9eff);"></div></div>
+        <div class="skill-pct">90%</div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">JavaScript</div>
+        <div class="bar-bg"><div class="bar-fill" data-width="75" style="--bar-color:linear-gradient(90deg,#ffd93d,#ffa93d);"></div></div>
+        <div class="skill-pct">75%</div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">⚛️</span>
+        <div class="skill-name">React</div>
+        <div class="bar-bg"><div class="bar-fill" data-width="65" style="--bar-color:linear-gradient(90deg,#ff6b6b,#ff4a4a);"></div></div>
+        <div class="skill-pct">65%</div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">UI Design</div>
+        <div class="bar-bg"><div class="bar-fill" data-width="80" style="--bar-color:linear-gradient(90deg,#b06bff,#8040ff);"></div></div>
+        <div class="skill-pct">80%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT — Change your links ========== -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-label">Get In Touch</div>
+    <h2 class="sec-title">Let's Build<br>Something 🌟</h2>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-box reveal">
+      <h2 class="contact-title">Got an idea?<br>Let's make it real.</h2>
+      <p class="contact-sub">Open to freelance, collabs, or just a friendly chat!</p>
+      <div class="contact-links">
+        <a href="mailto:kannvi.kannvi@gmail.com" class="c-link primary">✉️ Email Me</a>
+        <a href="https://github.com/KANNVI" class="c-link outline" target="_blank">⚙️ GitHub</a>
+        <a href="https://linkedin.com/in/KANNVI R" class="c-link outline" target="_blank">💼 LinkedIn</a>
+        <a href="https://wa.me/919459564011" class="c-link outline" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>✦ Made with ❤️ by YOUR_NAME · India 🇮🇳 ✦</p>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=(mx-8)+'px';
+  cursor.style.top=(my-8)+'px';
+});
+(function loop(){
+  rx+=(mx-rx-20)*0.12;
+  ry+=(my-ry-20)*0.12;
+  cursorRing.style.left=rx+'px';
+  cursorRing.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,.proj-card,.skill-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2)'; cursorRing.style.borderColor='#ffd93d'; });
+  el.addEventListener('mouseleave',()=>{ cursor.style.transform=''; cursorRing.style.borderColor='#6bcbff'; });
+});
+const stEl=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2.5+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*3}s;animation-delay:${-Math.random()*5}s;`;
+  stEl.appendChild(s);
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const sObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const bar=e.target.querySelector('.bar-fill');
+      if(bar) setTimeout(()=>{ bar.style.width=bar.getAttribute('data-width')+'%'; },200);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skill-card').forEach(el=>sObs.observe(el));
+document.querySelectorAll('.proj-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-10px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`;
+    card.style.boxShadow='0 30px 60px rgba(0,0,0,0.4)';
+  });
+  card.addEventListener('mouseleave',()=>{ card.style.transform=''; card.style.boxShadow=''; });
+});
+document.addEventListener('mousemove',e=>{
+  const nx=(e.clientX/window.innerWidth-0.5)*28;
+  const ny=(e.clientY/window.innerHeight-0.5)*28;
+  document.querySelector('.blob1').style.transform=`translate(${nx}px,${ny}px)`;
+  document.querySelector('.blob2').style.transform=`translate(${-nx}px,${-ny}px)`;
+});
+</script>
+</body>
+</html>
